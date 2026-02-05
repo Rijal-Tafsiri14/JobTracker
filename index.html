@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobTracker Pro - Pantau Karirmu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <div class="container mx-auto px-4 py-8">
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-blue-600">JobTracker <span class="text-gray-400 text-lg font-normal">v1.0</span></h1>
+                <p class="text-gray-500">Kelola lamaran kerjamu secara profesional.</p>
+            </div>
+            <button id="themeToggle" class="p-2 bg-gray-200 rounded-full hover:bg-gray-300 transition">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <section class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-blue-500">
+                <p class="text-xs text-gray-400 uppercase font-bold">Total</p>
+                <h3 id="statTotal" class="text-2xl font-bold">0</h3>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-yellow-500">
+                <p class="text-xs text-gray-400 uppercase font-bold">Interview</p>
+                <h3 id="statInterview" class="text-2xl font-bold text-yellow-600">0</h3>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-green-500">
+                <p class="text-xs text-gray-400 uppercase font-bold">Accepted</p>
+                <h3 id="statAccepted" class="text-2xl font-bold text-green-600">0</h3>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-red-500">
+                <p class="text-xs text-gray-400 uppercase font-bold">Rejected</p>
+                <h3 id="statRejected" class="text-2xl font-bold text-red-600">0</h3>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-gray-400">
+                <p class="text-xs text-gray-400 uppercase font-bold">Ghosted</p>
+                <h3 id="statTerkirim" class="text-2xl font-bold text-gray-600">0</h3>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <aside class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-2xl shadow-sm sticky top-8">
+                    <h2 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-plus-circle mr-2 text-blue-500"></i> Tambah Lamaran
+                    </h2>
+                    <form id="jobForm" class="space-y-4">
+                        <input type="hidden" id="jobId">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Nama Perusahaan (PT)</label>
+                            <input type="text" id="company" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Contoh: PT. Maju Jaya">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Posisi / Role</label>
+                            <input type="text" id="position" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Contoh: Frontend Developer">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Lokasi</label>
+                                <select id="location" class="w-full px-4 py-2 border rounded-lg outline-none">
+                                    <option value="Remote">Remote</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                    <option value="Jakarta">Jakarta</option>
+                                    <option value="Bandung">Bandung</option>
+                                    <option value="Luar Negeri">Luar Negeri</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1">Tanggal</label>
+                                <input type="date" id="date" required class="w-full px-4 py-2 border rounded-lg outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Melamar Via</label>
+                            <select id="platform" class="w-full px-4 py-2 border rounded-lg outline-none">
+                                <option>LinkedIn</option>
+                                <option>Website Perusahaan</option>
+                                <option>JobStreet</option>
+                                <option>Email</option>
+                                <option>Referensi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">Status</label>
+                            <select id="status" class="w-full px-4 py-2 border rounded-lg outline-none font-semibold">
+                                <option value="Draft">Draft</option>
+                                <option value="Terkirim">Terkirim</option>
+                                <option value="Interview User">Interview User</option>
+                                <option value="Offering">Offering</option>
+                                <option value="Diterima" class="text-green-600">Diterima</option>
+                                <option value="Ditolak" class="text-red-600">Ditolak</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2 pt-4">
+                            <button type="submit" id="submitBtn" class="flex-1 bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition">Simpan</button>
+                            <button type="button" id="resetBtn" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+
+            <main class="lg:col-span-2">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex flex-col md:flex-row gap-4 mb-6">
+                        <div class="flex-1 relative">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                            <input type="text" id="search" placeholder="Cari perusahaan atau posisi..." class="w-full pl-10 pr-4 py-2 border rounded-xl outline-none focus:border-blue-500">
+                        </div>
+                        <select id="filterStatus" class="px-4 py-2 border rounded-xl outline-none">
+                            <option value="All">Semua Status</option>
+                            <option value="Diterima">Diterima</option>
+                            <option value="Interview User">Interview</option>
+                            <option value="Ditolak">Ditolak</option>
+                        </select>
+                        <button onclick="exportToCSV()" class="px-4 py-2 bg-green-500 text-white rounded-xl hover:bg-green-600 transition">
+                            <i class="fas fa-file-excel mr-1"></i> Export
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-gray-400 uppercase text-xs border-b">
+                                    <th class="pb-3 font-bold">Perusahaan</th>
+                                    <th class="pb-3 font-bold">Posisi</th>
+                                    <th class="pb-3 font-bold">Via</th>
+                                    <th class="pb-3 font-bold text-center">Status</th>
+                                    <th class="pb-3 font-bold text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jobTableBody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
