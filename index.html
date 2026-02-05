@@ -13,8 +13,8 @@
     <div class="container mx-auto px-4 py-8">
         <header class="flex justify-between items-center mb-8">
             <div>
-                <h1 class="text-3xl font-bold text-blue-600">JobTracker <span class="text-gray-400 text-lg font-normal">v1.0</span></h1>
-                <p class="text-gray-500">Kelola lamaran kerjamu secara profesional.</p>
+                <h1 class="text-3xl font-bold text-blue-600">JobTracker <span class="text-gray-400 text-lg font-normal"></span></h1>
+                <p class="text-gray-500">Pengelola Lamaran Kerja</p>
             </div>
             <button id="themeToggle" class="p-2 bg-gray-200 rounded-full hover:bg-gray-300 transition">
                 <i class="fas fa-moon"></i>
@@ -54,20 +54,20 @@
                         <input type="hidden" id="jobId">
                         <div>
                             <label class="block text-sm font-semibold mb-1">Nama Perusahaan (PT)</label>
-                            <input type="text" id="company" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Contoh: PT. Maju Jaya">
+                            <input type="text" id="company" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Contoh: PT. Mencari Cinta Sejati">
                         </div>
                         <div>
                             <label class="block text-sm font-semibold mb-1">Posisi / Role</label>
-                            <input type="text" id="position" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Contoh: Frontend Developer">
+                            <input type="text" id="position" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Contoh: Supervisor Warehouse">
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-semibold mb-1">Lokasi</label>
                                 <select id="location" class="w-full px-4 py-2 border rounded-lg outline-none">
                                     <option value="Remote">Remote</option>
-                                    <option value="Hybrid">Hybrid</option>
+                                    <option value="Bekasi">Bekasi</option>
                                     <option value="Jakarta">Jakarta</option>
-                                    <option value="Bandung">Bandung</option>
+                                    <option value="Tangerang">Tangerang</option>
                                     <option value="Luar Negeri">Luar Negeri</option>
                                 </select>
                             </div>
@@ -83,7 +83,8 @@
                                 <option>Website Perusahaan</option>
                                 <option>JobStreet</option>
                                 <option>Email</option>
-                                <option>Referensi</option>
+                                <option>Glints</option>
+                                <option>Kalibr</option>
                             </select>
                         </div>
                         <div>
@@ -145,4 +146,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
